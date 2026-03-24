@@ -1,0 +1,110 @@
+<!-- 1. CSS Comments Background Color and Fixed Background Image Different Border Styles on All Sides Height and Width (Pixels and Percentage) Font Styles and Text Formatting -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS All Tasks</title>
+
+    <style>
+        /* =========================
+           1. CSS COMMENTS EXAMPLE
+           This section demonstrates
+           how to write comments
+        ========================== */
+
+        body {
+            margin: 0;
+        }
+
+        /* =========================
+           2. BACKGROUND COLOR + IMAGE
+           Fixed image (no scroll)
+        ========================== */
+        .bg-page {
+            height: 400px;
+            background-color: lightblue; /* background color */
+            background-image: url('https://picsum.photos/1200/800');
+            background-size: cover;      /* image size */
+            background-attachment: fixed; /* image will not scroll */
+            background-repeat: no-repeat;
+            color: white;
+            padding: 20px;
+        }
+
+        /* =========================
+           3. DIFFERENT BORDER STYLES
+        ========================== */
+        .border-box {
+            margin: 20px;
+            padding: 20px;
+            border-top: 5px solid red;
+            border-right: 5px dashed blue;
+            border-bottom: 5px dotted green;
+            border-left: 5px double black;
+        }
+
+        /* =========================
+           4. HEIGHT & WIDTH
+        ========================== */
+        .box-px {
+            width: 200px;   /* pixels */
+            height: 100px;  /* pixels */
+            background-color: orange;
+            margin: 10px;
+        }
+
+        .box-percent {
+            width: 50%;     /* percentage */
+            height: 50px;
+            background-color: pink;
+            margin: 10px;
+        }
+
+        /* =========================
+           5. FONT STYLES
+        ========================== */
+        .text-style {
+            font-family: Arial, sans-serif;
+            font-size: 20px;
+            font-style: italic;
+            color: purple;
+            text-align: center;
+        }
+
+        .text-style2 {
+            font-family: "Courier New";
+            font-size: 18px;
+            font-weight: bold;
+            color: darkgreen;
+            text-align: right;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- 2. Background Page -->
+    <div class="bg-page">
+        <h2>Background Image (Fixed)</h2>
+        <p>Scroll and image will stay fixed</p>
+    </div>
+
+    <!-- 3. Border Styles -->
+    <div class="border-box">
+        <h2>Different Border Styles</h2>
+        <p>Each side has different border</p>
+    </div>
+
+    <!-- 4. Height & Width -->
+    <h2>Height & Width Example</h2>
+    <div class="box-px">Pixel Box</div>
+    <div class="box-percent">Percentage Box</div>
+
+    <!-- 5. Font Styles -->
+    <h2>Font Styling</h2>
+    <p class="text-style">This is centered italic purple text</p>
+    <p class="text-style2">This is right aligned bold green text</p>
+
+</body>
+</html>
+```

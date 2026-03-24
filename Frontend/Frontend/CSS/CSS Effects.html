@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced CSS Mastery Lab</title>
+    <style>
+        /* --- 2. CSS Animations Setup --- */
+        @keyframes float {
+            0% { transform: translateY(0px); background-color: #3498db; }
+            50% { transform: translateY(-20px); background-color: #9b59b6; }
+            100% { transform: translateY(0px); background-color: #3498db; }
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            height: 2000px; /* Added height to demonstrate Sticky/Fixed positions */
+        }
+
+        .container { max-width: 900px; margin: auto; }
+        
+        section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* --- 1. Shadow Effects & Hover Cursor --- */
+        .image-box {
+            width: 300px;
+            border-radius: 10px;
+            /* Box Shadow: x-offset y-offset blur spread color */
+            box-shadow: 10px 10px 20px rgba(0,0,0,0.2);
+            transition: 0.3s;
+            cursor: crosshair; /* 1. Custom Cursor */
+        }
+        .image-box:hover {
+            box-shadow: 15px 15px 30px rgba(0,0,0,0.4);
+            transform: scale(1.02);
+        }
+
+        /* --- 5. Image Opacity --- */
+        .opaque-img {
+            width: 200px;
+            opacity: 0.5; /* 5. Starting Opacity */
+            transition: opacity 0.3s;
+        }
+        .opaque-img:hover {
+            opacity: 1.0; /* Full opacity on hover */
+        }
+
+        /* --- 2. Animations --- */
+        .animated-box {
+            width: 100px;
+            height: 100px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            /* Animation Properties */
+            animation-name: float;
+            animation-duration: 3s;
+            animation-iteration-count: infinite;
+            animation-delay: 1s;
+        }
+
+        /* --- 2. Paginations --- */
+        .pagination { display: inline-block; margin: 10px 0; }
+        .pagination a {
+            color: black;
+            float: left;
+            padding: 8px 16px;
+            text-decoration: none;
+            border: 1px solid #ddd;
+        }
+        .pagination.with-spaces a { margin: 0 4px; border-radius: 5px; }
+        .pagination a:hover { background-color: #3498db; color: white; }
+
+        /* --- 3. CSS Positions --- */
+        .pos-area { background: #eee; height: 200px; position: relative; border: 2px dashed #ccc; }
+        .static { position: static; background: #95a5a6; padding: 5px; }
+        .relative { position: relative; left: 50px; top: 10px; background: #e67e22; padding: 5px; }
+        .absolute { position: absolute; right: 10px; bottom: 10px; background: #e74c3c; padding: 5px; color: white; }
+        .fixed { position: fixed; top: 10px; right: 10px; background: #2ecc71; padding: 10px; z-index: 100; border-radius: 50px; }
+        .sticky { position: sticky; top: 0; background: #34495e; color: white; padding: 15px; margin-top: 20px; z-index: 10; }
+
+        /* --- 4. Handling Overflow --- */
+        .scroll-box {
+            width: 100%;
+            height: 100px;
+            background: #fff;
+            border: 2px solid #333;
+            overflow: scroll; /* 4. Forced Scrollbars */
+            padding: 10px;
+            white-space: nowrap; /* Forces horizontal overflow */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fixed">Fixed: Always Here</div>
+
+    <div class="container">
+        <h1>Advanced CSS Attributes Lab</h1>
+
+        <div class="sticky">I am a Sticky Header (Scroll past me)</div>
+
+        <section>
+            <h2>1 & 5. Shadows, Cursor & Opacity</h2>
+            <p>Hover over the images to see shadow changes and opacity shifts.</p>
+            <img src="https://via.placeholder.com/300x150/3498db/ffffff?text=Shadow+Box" class="image-box" alt="Shadow Demo">
+            <div style="margin-top: 20px;">
+                <label>Opacity Demo:</label><br>
+                <img src="https://via.placeholder.com/200x100/e67e22/ffffff?text=Opacity" class="opaque-img" alt="Opacity Demo">
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Animations & Paginations</h2>
+            <div class="animated-box">Floating</div>
+            
+            <p>Pagination without spaces:</p>
+            <div class="pagination">
+                <a href="#">&laquo;</a><a href="#">1</a><a href="#">2</a><a href="#">3</a><a href="#">&raquo;</a>
+            </div>
+
+            <p>Pagination with spaces and hover:</p>
+            <div class="pagination with-spaces">
+                <a href="#">&laquo;</a><a href="#">1</a><a href="#">2</a><a href="#">3</a><a href="#">&raquo;</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. CSS Positions</h2>
+            <div class="pos-area">
+                <div class="static">Static (Default)</div>
+                <div class="relative">Relative (Moved 50px left, 10px top)</div>
+                <div class="absolute">Absolute (Stuck to parent corner)</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Handling Overflow</h2>
+            <div class="scroll-box">
+                This is a long piece of text that will overflow both vertically and horizontally because of the fixed height and the white-space nowrap property applied to this specific container. Scroll to see the hidden content!
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Essentials: Events, Cookies & JSON</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f6; padding: 20px; color: #333; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        section { border-bottom: 1px solid #eee; padding: 20px 0; }
+        h2 { color: #2c3e50; font-size: 1.2rem; margin-top: 0; }
+        
+        /* Form & Button Styles */
+        input[type="text"] { padding: 10px; width: 250px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #2980b9; }
+        .error-msg { color: #e74c3c; font-size: 0.9rem; margin-top: 5px; display: block; }
+        
+        .result-box { background: #e8f4fd; padding: 10px; border-radius: 4px; margin-top: 10px; font-weight: bold; min-height: 20px; }
+        code { background: #eee; padding: 2px 5px; border-radius: 3px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>JavaScript Core Concepts</h1>
+
+    <section>
+        <h2>1. Event Listener (Current Date/Time)</h2>
+        <button id="dateTimeBtn">Click for Date & Time</button>
+        <div class="result-box" id="timeDisplay">Result will appear here...</div>
+    </section>
+
+    <section>
+        <h2>2. Form Validation (Non-Empty Check)</h2>
+        <form id="validateForm">
+            <input type="text" id="userInput" placeholder="Type something...">
+            <button type="submit">Submit Data</button>
+            <span id="validateError" class="error-msg"></span>
+        </form>
+    </section>
+
+    <section>
+        <h2>4. Cookie Management</h2>
+        <p>Values are stored in <code>document.cookie</code>. Check the console for full logs.</p>
+        <button onclick="handleCookieCheck()">Check / Set Cookie</button>
+        <div class="result-box" id="cookieDisplay">Click to see cookie status</div>
+    </section>
+
+    <section>
+        <h2>3 & 5. Debugging & JSON (Check Console)</h2>
+        <p>Check your <strong>Browser Console (F12)</strong> to see the <code>console.log()</code> debugging and JSON Dot Notation output.</p>
+        <button onclick="runJsonDemo()">Run JSON Demo</button>
+    </section>
+</div>
+
+<script>
+    // --- 1. Event Listener for Date/Time ---
+    const timeBtn = document.getElementById('dateTimeBtn');
+    const timeDisplay = document.getElementById('timeDisplay');
+
+    timeBtn.addEventListener('click', function() {
+        const now = new Date();
+        timeDisplay.innerText = "Current Time: " + now.toLocaleString();
+        
+        // --- 3. Debugging with console.log() ---
+        console.log("Button clicked at: ", now.getTime()); // Debugging the timestamp
+    });
+
+    // --- 2. Form Validation ---
+    const form = document.getElementById('validateForm');
+    const errorSpan = document.getElementById('validateError');
+
+    form.addEventListener('submit', function(event) {
+        const inputVal = document.getElementById('userInput').value;
+
+        // Basic validation: Check if empty or only spaces
+        if (inputVal.trim() === "") {
+            event.preventDefault(); // Stop the form from submitting/refreshing
+            errorSpan.innerText = "Error: Input cannot be empty!";
+            console.warn("Validation failed: User tried to submit empty field."); // Debugging warning
+        } else {
+            errorSpan.innerText = "";
+            alert("Success! Input received: " + inputVal);
+            console.log("Validation passed. Input:", inputVal);
+        }
+    });
+
+    // --- 4. Cookie Functions (Set, Get, Check) ---
+    function setCookie(cname, cvalue, exdays) {
+        const d = new Date();
+        d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
+        let expires = "expires=" + d.toUTCString();
+        document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+        console.log("Cookie '" + cname + "' has been set.");
+    }
+
+    function getCookie(cname) {
+        let name = cname + "=";
+        let decodedCookie = decodeURIComponent(document.cookie);
+        let ca = decodedCookie.split(';');
+        for(let i = 0; i < ca.length; i++) {
+            let c = ca[i].trim();
+            if (c.indexOf(name) == 0) return c.substring(name.length, c.length);
+        }
+        return "";
+    }
+
+    function handleCookieCheck() {
+        let user = getCookie("test_user");
+        let display = document.getElementById('cookieDisplay');
+        
+        if (user != "") {
+            display.innerText = "Welcome back, " + user + " (Loaded from Cookie)";
+        } else {
+            setCookie("test_user", "Ibrahim_Admin", 1);
+            display.innerText = "No cookie found. 'test_user' cookie has been set!";
+        }
+    }
+
+    // --- 5. JSON Object & Dot Notation ---
+    function runJsonDemo() {
+        // Creating the JSON object
+        const employee = {
+            "id": 500,
+            "name": "Ibrahim",
+            "department": "Engineering",
+            "contact": {
+                "email": "ibrahim@example.com",
+                "phone": "123-456"
+            }
+        };
+
+        // Accessing using Dot Notation
+        const empName = employee.name;
+        const empEmail = employee.contact.email;
+
+        alert("Accessing JSON via Dot Notation: " + empName + " (" + empEmail + ")");
+        
+        // Debugging the whole object
+        console.log("Full JSON Object:", employee);
+        console.log("Accessed Name:", empName);
+    }
+</script>
+
+</body>
+</html>

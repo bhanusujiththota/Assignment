@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>AngularJS Master Lab</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 20px; background: #f0f2f5; }
+        .box { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .box-highlight { background: #34495e; color: white; padding: 10px; }
+    </style>
+</head>
+<body ng-controller="mainCtrl">
+
+    <div class="box">
+        <h2>1. MySQL Data Simulation</h2>
+        <p>In a real app, you would use <code>$http.get('/api/users')</code> to fetch from a MySQL/Express backend.</p>
+        <ul>
+            <li ng-repeat="user in users">{{user.name}} (ID: {{user.id}})</li>
+        </ul>
+    </div>
+
+    <div class="box">
+        <h2>2. DOM & Directives</h2>
+        <p>The DOM (Document Object Model) is a tree structure representing your HTML. AngularJS binds the Model to this tree.</p>
+        
+        <input type="checkbox" ng-model="showMe"> Toggle Content
+        
+        <div ng-show="showMe">I am shown using ng-show!</div>
+        <div ng-hide="showMe">I am hidden using ng-hide!</div>
+        
+        <button ng-disabled="!showMe">I am disabled until checked</button>
+    </div>
+
+    <div class="box">
+        <h2>3. Events (Click, Mousemove, $event)</h2>
+        <button ng-click="myClick($event)">Click Me</button>
+        <div class="box-highlight" ng-mousemove="myMove($event)">
+            Move your mouse here!
+        </div>
+        <p>Event Info: {{eventInfo}}</p>
+    </div>
+
+<script>
+var app = angular.module("myApp", []);
+
+app.controller("mainCtrl", function($scope, $http) {
+    // 1. MySQL Data Simulation
+    // In production: $http.get('http://localhost:5000/api/users').then(...)
+    $scope.users = [
+        {id: 1, name: "Ibrahim (From MySQL)"},
+        {id: 2, name: "Data Entry 2"}
+    ];
+
+    // 3. Event Logic
+    $scope.myClick = function($event) {
+        $scope.eventInfo = "Clicked at coordinates: " + $event.clientX + ", " + $event.clientY;
+    };
+
+    $scope.myMove = function($event) {
+        $scope.eventInfo = "Mouse moving at: " + $event.clientX + ", " + $event.clientY;
+    };
+});
+</script>
+
+</body>
+</html>

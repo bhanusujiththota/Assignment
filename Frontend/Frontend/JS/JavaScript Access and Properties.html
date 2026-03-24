@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Advanced Lab</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 20px; line-height: 1.6; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 10px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        section { border-bottom: 1px solid #ddd; padding: 20px 0; }
+        h2 { color: #2c3e50; font-size: 1.2rem; }
+        .display-box { font-size: 2rem; font-weight: bold; color: #3498db; margin: 10px 0; }
+        
+        button { 
+            background: #3498db; color: white; border: none; padding: 10px 20px; 
+            border-radius: 5px; cursor: pointer; transition: 0.3s; margin: 5px;
+        }
+        button:hover { background: #2980b9; }
+        .btn-disappear { background: #e74c3c; }
+        
+        pre { background: #272822; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>JavaScript Programming Lab</h1>
+
+    <section>
+        <h2>1. 'this' Keyword (Click to Disappear)</h2>
+        <p>The buttons below use <code>this.style.display='none'</code> to remove themselves.</p>
+        <button class="btn-disappear" onclick="this.style.display='none'">Button A</button>
+        <button class="btn-disappear" onclick="this.style.display='none'">Button B</button>
+        <button class="btn-disappear" onclick="this.style.display='none'">Button C</button>
+    </section>
+
+    <section>
+        <h2>3. Simple Click Counter</h2>
+        <div class="display-box" id="simpleDisplay">0</div>
+        <button onclick="incrementCounter()">Count +1</button>
+    </section>
+
+    <section>
+        <h2>4. Counter using Getters & Setters</h2>
+        <p>This counter updates an object property via a setter.</p>
+        <div class="display-box" id="gsDisplay">0</div>
+        <button onclick="updateGSCounter()">Update via Setter</button>
+    </section>
+
+    <section>
+        <h2>2 & 5. Call/Apply & Prototypes</h2>
+        <p>Check the <strong>Browser Console (F12)</strong> to see the results for:</p>
+        <ul>
+            <li>Function invocation using <code>call()</code> vs <code>apply()</code></li>
+            <li>Adding properties/methods via <code>Object.prototype</code></li>
+        </ul>
+    </section>
+</div>
+
+<script>
+    // --- 2. Call() vs Apply() ---
+    const person = {
+        fullName: function(city, country) {
+            return this.firstName + " " + this.lastName + " from " + city + ", " + country;
+        }
+    };
+    const user = { firstName: "Ibrahim", lastName: "Khan" };
+
+    // call() takes arguments individually
+    console.log("Call Output:", person.fullName.call(user, "Mumbai", "India"));
+    
+    // apply() takes arguments as an array
+    console.log("Apply Output:", person.fullName.apply(user, ["Mumbai", "India"]));
+
+    /* DIFFERENCE SPOTTER: 
+       call() = Commas (individual args)
+       apply() = Array (list of args) 
+    */
+
+    // --- 3. Simple Counter Logic ---
+    let count = 0;
+    function incrementCounter() {
+        count++;
+        document.getElementById('simpleDisplay').innerText = count;
+    }
+
+    // --- 4. Getter & Setter Accessors ---
+    const counterObj = {
+        _val: 0,
+        get current() { return this._val; },
+        set current(newVal) { 
+            this._val = newVal; 
+            document.getElementById('gsDisplay').innerText = this._val;
+        }
+    };
+
+    function updateGSCounter() {
+        counterObj.current += 1; // Uses both getter and setter
+    }
+
+    // --- 5. Object Prototypes ---
+    function Car(brand) {
+        this.brand = brand;
+    }
+
+    // Adding property to existing function prototype
+    Car.prototype.wheels = 4;
+    
+    // Adding method to prototype
+    Car.prototype.showDetails = function() {
+        console.log("This " + this.brand + " has " + this.wheels + " wheels.");
+    };
+
+    const myCar = new Car("Tesla");
+    console.log("Prototype Property (Wheels):", myCar.wheels);
+    myCar.showDetails();
+
+</script>
+
+</body>
+</html>

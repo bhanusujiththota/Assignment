@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript All Tasks</title>
+</head>
+
+<body>
+
+<h2>JavaScript Tasks</h2>
+
+<h3>Sort Fruits (Descending)</h3>
+<p id="fruits"></p>
+<button onclick="sortFruits()">Sort Fruits</button>
+
+<script>
+
+// 1. Comments
+// Single-line comment
+/* Multi-line comment */
+
+
+// 2. Array Sorting
+var fruits = ["Apple", "Banana", "Mango", "Orange"];
+document.getElementById("fruits").innerHTML = fruits;
+
+function sortFruits() {
+    fruits.sort().reverse();
+    document.getElementById("fruits").innerHTML = fruits;
+}
+
+
+// 3. FOR/IN Loop
+var personLoop = {name: "Ibrahim", age: 22};
+for (var key in personLoop) {
+    console.log(key + " : " + personLoop[key]);
+}
+
+
+// 4. Object Access
+var person = {
+    firstname: "Ibrahim",
+    lastname: "Khan"
+};
+
+console.log(person.firstname);     // dot
+console.log(person["lastname"]);  // bracket
+
+
+// 5. Variable Hoisting
+x = 10;
+console.log(x);
+var x;
+
+
+// 6. Strict Mode
+"use strict";
+
+try {
+    y = 5; // not declared
+    console.log(y);
+} catch (err) {
+    console.log("Error: " + err.message);
+}
+
+</script>
+
+</body>
+</html>
+```

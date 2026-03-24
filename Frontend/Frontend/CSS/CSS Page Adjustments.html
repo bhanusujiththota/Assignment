@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Lab: One-Page Master</title>
+    <style>
+        /* 3. Smooth Scroll Behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            transition: background-color 0.4s ease; /* 1. Background Transition */
+        }
+
+        /* 1. Page color changes when hovering over this specific table */
+        body:has(.hover-table:hover) {
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 50px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            color: #333;
+        }
+
+        /* 1. Table Border */
+        .hover-table {
+            border: 4px solid black;
+            width: 100%;
+            border-collapse: collapse;
+            cursor: pointer;
+        }
+        .hover-table td {
+            border: 1px solid #ddd;
+            padding: 15px;
+            text-align: center;
+        }
+
+        /* 2. Visibility and Display Classes */
+        .box {
+            width: 120px;
+            height: 60px;
+            background-color: #3498db;
+            color: white;
+            margin: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+
+        .v-hidden { visibility: hidden; } /* 2. Space is kept */
+        .v-visible { visibility: visible; }
+        .v-collapse { visibility: collapse; } /* Acts like hidden for non-table elements */
+
+        .d-none { display: none; }        /* 2. Space is removed */
+        .d-inline { display: inline; padding: 10px; } 
+        .d-block { display: block; width: 100%; }
+        .d-contents { display: contents; color: red; } /* Container disappears, text stays */
+        .d-list-item { display: list-item; margin-left: 30px; }
+
+        /* 4. Padding vs Margin */
+        .outer-box {
+            border: 2px dashed #e74c3c;
+            display: inline-block;
+            background-color: #fadbd8;
+        }
+        .inner-box {
+            border: 4px solid #c0392b;
+            background-color: #e74c3c;
+            color: white;
+            /* Experiment with these sizes */
+            margin: 30px;   /* Space OUTSIDE the border */
+            padding: 30px;  /* Space INSIDE the border */
+        }
+
+        /* 5. Multiple Background Images */
+        .multi-bg-box {
+            width: 100%;
+            height: 300px;
+            border: 2px solid #333;
+            /* Image 1: Transparent Icon, Image 2: Pattern/Landscape */
+            background-image: 
+                url('https://cdn-icons-png.flaticon.com/512/606/606795.png'),
+                url('https://www.transparenttextures.com/patterns/cubes.png');
+            
+            background-position: center, left top;
+            background-repeat: no-repeat, repeat;
+            
+            /* Adjustable sizes: 150px for the icon, 200px for pattern tiles */
+            background-size: 150px, 200px;
+        }
+
+        .spacer { height: 1000px; border-left: 5px solid #3498db; margin: 20px 0; }
+        .nav-link { color: #3498db; font-weight: bold; text-decoration: none; display: block; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="#footer" class="nav-link" id="top">⬇ Click to go to bottom of page</a>
+
+        <section>
+            <h3>1. Table Hover Page Color</h3>
+            <p>Hover your mouse over this black-bordered table:</p>
+            <table class="hover-table">
+                <tr><td>TABLE AREA</td><td>HOVER HERE</td></tr>
+                <tr><td>TO CHANGE</td><td>BODY COLOR</td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>2. Visibility vs Display</h3>
+            <div style="display: flex; flex-wrap: wrap;">
+                <div class="box v-hidden">Hidden (Gap stays)</div>
+                <div class="box">Visible</div>
+                <div class="box d-none">None (No gap)</div>
+                <div class="box">Beside None</div>
+            </div>
+            <hr>
+            <span class="d-inline box">Inline</span>
+            <div class="d-block box">Block (Full Width)</div>
+            <div class="d-list-item">List Item Element</div>
+        </section>
+
+        <section>
+            <h3>4. Margin vs Padding</h3>
+            <div class="outer-box">
+                <div class="inner-box">
+                    I have 30px Margin (outside) and 30px Padding (inside).
+                </div>
+            </div>
+            <p><small>The pink area shows the Margin; the red area expanded due to Padding.</small></p>
+        </section>
+
+        <section>
+            <h3>5. Multiple Background Images</h3>
+            <div class="multi-bg-box"></div>
+            <p>Adjustable sizes: Icon is 150px centered, pattern is 200px tiled.</p>
+        </section>
+
+        <div class="spacer">
+            <h2 style="padding-top: 450px; text-align: center;">--- Scrolling Down ---</h2>
+        </div>
+
+        <footer id="footer">
+            <a href="#top" class="nav-link">⬆ Click to go to top of page</a>
+            <p>&copy; 2026 Interactive CSS Lab</p>
+        </footer>
+    </div>
+
+</body>
+</html>

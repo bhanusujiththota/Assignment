@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+    <meta charset="UTF-8">
+    <title>AngularJS All-in-One Example</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="mainCtrl">
+
+<h2>Expression Evaluation</h2>
+<p>10 + 20 = {{ 10 + 20 }}</p>
+
+<h2>Change Background Color</h2>
+<label>Enter Color:</label>
+<input type="text" ng-model="bgColor">
+<br><br>
+<input type="text" ng-style="{'background-color': bgColor}" placeholder="Color preview">
+
+<h2>ng-model Example</h2>
+<label>Enter Name:</label>
+<input type="text" ng-model="name">
+<p>Hello {{ name }}</p>
+
+<h2>ng-repeat Example</h2>
+<ul>
+    <li ng-repeat="n in names track by $index">{{ n }}</li>
+</ul>
+
+<h2>ng-include Example</h2>
+<div ng-include="'template.html'"></div>
+
+<h2>Custom Directive</h2>
+<my-directive></my-directive>
+
+<h2>$scope Example</h2>
+<p>Name: {{ name }}</p>
+
+<h2>$rootScope Example</h2>
+<p>Global Name: {{ globalName }}</p>
+
+<div ng-controller="secondCtrl">
+    <h3>Inside Second Controller</h3>
+    <p>Access RootScope: {{ globalName }}</p>
+</div>
+
+<script>
+var app = angular.module("myApp", []);
+
+app.controller("mainCtrl", function($scope, $rootScope) {
+    $scope.bgColor = "";
+    $scope.name = "";
+    $scope.names = ["Ali", "Ibrahim", "Khan"];
+    $rootScope.globalName = "AngularJS User";
+});
+
+app.controller("secondCtrl", function($scope, $rootScope) {
+});
+
+app.directive("myDirective", function() {
+    return {
+        restrict: "E",
+        template: "<h3>This is a Custom Directive</h3>"
+    };
+});
+</script>
+
+</body>
+</html>

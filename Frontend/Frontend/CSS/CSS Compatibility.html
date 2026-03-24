@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Layout Lab</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 20px; background: #f4f4f4; }
+        section { background: white; padding: 20px; margin-bottom: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+
+        /* 1. Table Layout: Fixed vs Auto (None) */
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; border: 2px solid #333; }
+        th, td { border: 1px solid #ccc; padding: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        
+        .tbl-fixed { table-layout: fixed; } /* Widths are strictly followed, faster rendering */
+        .tbl-auto { table-layout: auto; }   /* Widths adjust based on content size */
+
+        /* 2. List Style Types */
+        .list-circle { list-style-type: circle; }
+        .list-roman { list-style-type: upper-roman; }
+        .list-custom { list-style-type: "👉 "; }
+
+        /* 3. Grid Types */
+        .grid-container { display: grid; gap: 10px; margin-top: 10px; }
+        /* Equal columns */
+        .grid-equal { grid-template-columns: repeat(3, 1fr); }
+        /* Sidebar layout */
+        .grid-sidebar { grid-template-columns: 200px 1fr; }
+        
+        .grid-item { background: #3498db; color: white; padding: 20px; text-align: center; border-radius: 4px; }
+
+        /* 4. Hero Image */
+        .hero {
+            height: 400px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        /* 5. Media Queries for Responsive Image/Video/Grid */
+        .responsive-media { width: 100%; height: auto; border-radius: 8px; }
+        
+        /* Mobile Devices */
+        @media (max-width: 600px) {
+            .grid-equal { grid-template-columns: 1fr; } /* Stack columns on mobile */
+            .hero { height: 250px; }
+            h2 { font-size: 1.2rem; }
+        }
+
+        /* Tablets */
+        @media (min-width: 601px) and (max-width: 1024px) {
+            .grid-equal { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <div>
+            <h1>Explore the Future</h1>
+            <p>Responsive Layouts with CSS Grid & Media Queries</p>
+        </div>
+    </div>
+
+    <section>
+        <h2>1. Table Layout (Fixed vs Auto)</h2>
+        <p><strong>Fixed:</strong> Columns are exactly equal regardless of text length.</p>
+        <table class="tbl-fixed">
+            <tr><th style="width: 25%;">Fixed Column</th><th>This text is very long but won't stretch the cell</th></tr>
+        </table>
+        <p><strong>Auto (None):</strong> Columns stretch to fit the content.</p>
+        <table class="tbl-auto">
+            <tr><th>Auto Column</th><th>This text stretches the cell width to accommodate the content.</th></tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>2. List Style Types</h2>
+        <ul class="list-circle"><li>Circle Style</li></ul>
+        <ol class="list-roman"><li>Roman Numeral Style</li></ol>
+        <ul class="list-custom"><li>Custom Emoji Pointer</li></ul>
+    </section>
+
+    <section>
+        <h2>3. Grid Systems</h2>
+        <p>Equal 3-Column Grid:</p>
+        <div class="grid-container grid-equal">
+            <div class="grid-item">1</div><div class="grid-item">2</div><div class="grid-item">3</div>
+        </div>
+        <p>Sidebar Grid (Fixed 200px Sidebar):</p>
+        <div class="grid-container grid-sidebar">
+            <div class="grid-item" style="background:#2c3e50">Sidebar</div>
+            <div class="grid-item">Main Content</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>5. Responsive Image & Video</h2>
+        <p>Resize your browser window to see the grid and media respond.</p>
+        <img src="https://via.placeholder.com/800x300" class="responsive-media" alt="Responsive Image">
+        <br><br>
+        <video class="responsive-media" controls>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </section>
+
+</body>
+</html>

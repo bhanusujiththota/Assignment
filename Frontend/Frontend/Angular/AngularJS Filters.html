@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>AngularJS All-in-One Fixed</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f4f7f6; color: #333; }
+        section { background: white; padding: 15px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h3 { color: #2980b9; margin-top: 0; }
+        button { background: #3498db; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #2980b9; }
+        code { background: #eee; padding: 2px 5px; border-radius: 3px; font-weight: bold; }
+        .status-box { display: inline-block; padding: 2px 8px; background: #e74c3c; color: white; border-radius: 4px; font-size: 0.8em; }
+    </style>
+</head>
+
+<body ng-controller="mainCtrl">
+
+<h2>AngularJS Master Sheet (Fixed)</h2>
+
+<section>
+    <h3>1. Filters</h3>
+    <p>Uppercase: <code>{{name | uppercase}}</code></p>
+    <p>Lowercase: <code>{{name | lowercase}}</code></p>
+    <p>Date: <code>{{today | date:'fullDate'}}</code></p>
+    <p>Number (Fixed 2): <code>{{num | number:2}}</code></p>
+    <p>Custom (Reverse): <code>{{name | reverse}}</code></p>
+</section>
+
+<section>
+    <h3>2. Services</h3>
+    <p>Current URL: <code>{{url}}</code></p>
+    <p>Timeout (Wait 2s): <strong>{{message}}</strong></p>
+    <p>Custom Service: <code>{{customMsg}}</code></p>
+</section>
+
+<section>
+    <h3>3. HTTP Methods (AJAX)</h3>
+    <button ng-click="getData()">GET Recent Post</button>
+    <button ng-click="postData()">POST Demo Data</button>
+    
+    <p><strong>Result:</strong> {{resultDisplay}}</p>
+    <p ng-if="status">HTTP Status: <span class="status-box">{{status}}</span></p>
+</section>
+
+<section>
+    <h3>4. Global API Fix</h3>
+    <p>Original: {{text}}</p>
+    <p>Manual Upper: <code>{{upper}}</code></p>
+    <p>Manual Lower: <code>{{lower}}</code></p>
+</section>
+
+<script>
+var app = angular.module("myApp", []);
+
+// --- Custom Service ---
+app.service("myService", function() {
+    this.getMessage = function() {
+        return "Service Layer: Data fetched successfully.";
+    };
+});
+
+// --- Custom Filter ---
+app.filter("reverse", function() {
+    return function(input) {
+        if(!input) return "";
+        return input.split("").reverse().join("");
+    };
+});
+
+// --- Controller ---
+app.controller("mainCtrl", ["$scope", "$http", "$timeout", "$location", "myService", 
+function($scope, $http, $timeout, $location, myService) {
+
+    // 1. Data for Filters
+    $scope.name = "Ibrahim";
+    $scope.today = new Date();
+    $scope.num = 1234.567;
+
+    // 2. Built-in Services
+    $scope.url = $location.absUrl();
+    $scope.message = "Waiting for timeout...";
+    
+    $timeout(function() {
+        $scope.message = "Hello! I appeared after 2 seconds.";
+    }, 2000);
+
+    // Using Custom Service
+    $scope.customMsg = myService.getMessage();
+
+    // 3. HTTP Methods
+    $scope.getData = function() {
+        $http.get("https://jsonplaceholder.typicode.com/posts/1")
+        .then(function(res) {
+            $scope.resultDisplay = res.data.title;
+            $scope.status = res.status;
+        }, function(err) {
+            $scope.resultDisplay = "Error fetching data.";
+        });
+    };
+
+    $scope.postData = function() {
+        $http.post("https://jsonplaceholder.typicode.com/posts", {
+            title: "New Post",
+            body: "Content created via AngularJS HTTP POST"
+        })
+        .then(function(res) {
+            $scope.resultDisplay = "Successfully Posted: " + res.data.title;
+            $scope.status = res.status;
+        });
+    };
+
+    // 4. Global API Fix
+    // NOTE: angular.uppercase is deprecated in 1.7+. Use standard JS.
+    $scope.text = "AngularJS Example";
+    $scope.upper = $scope.text.toUpperCase(); 
+    $scope.lower = $scope.text.toLowerCase();
+
+}]);
+</script>
+
+</body>
+</html>

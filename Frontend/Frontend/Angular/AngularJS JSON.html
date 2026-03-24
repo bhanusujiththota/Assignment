@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html ng-app="dataApp">
+<head>
+    <title>AngularJS Data & Select Lab</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f4f4f9; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        .odd-row { background-color: #f9f9f9; }
+        .even-row { background-color: #eef6ff; }
+        .highlight { font-weight: bold; color: #2980b9; }
+    </style>
+</head>
+<body ng-controller="dataCtrl">
+
+<div class="container">
+    <h2>1. Sorted JSON Table with Special Properties</h2>
+    <input type="text" ng-model="searchQuery" placeholder="Search cities...">
+    
+    <table>
+        <tr>
+            <th ng-click="sortKey='name'; reverse=!reverse">Name (Click to Sort)</th>
+            <th>Index</th>
+        </tr>
+        <tr ng-repeat="city in cities | filter:searchQuery | orderBy:sortKey:reverse" 
+            ng-class="{'odd-row': $odd, 'even-row': $even}">
+            <td>{{city.name}}</td>
+            <td>
+                Index: <span class="highlight">{{$index}}</span> 
+                Type: {{$odd ? 'Odd' : 'Even'}}
+            </td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <h2>2. ng-repeat vs ng-options</h2>
+    
+    <label>Using ng-repeat (Standard HTML options):</label>
+    <select ng-model="selectedCity1">
+        <option value="">-- Select City --</option>
+        <option ng-repeat="city in cities" value="{{city.id}}">{{city.name}}</option>
+    </select>
+    <p>Selected ID: {{selectedCity1}}</p>
+
+    <label>Using ng-options (Angular Optimized):</label>
+    <select ng-model="selectedCity2" 
+            ng-options="city.id as city.name for city in cities">
+        <option value="">-- Select City --</option>
+    </select>
+    <p>Selected ID: {{selectedCity2}}</p>
+</div>
+
+<script>
+    var app = angular.module("dataApp", []);
+
+    app.controller("dataCtrl", function($scope) {
+        // Mocking JSON data (this would typically come from $http.get)
+        $scope.cities = [
+            { id: 1, name: "Hyderabad" },
+            { id: 2, name: "Vijayawada" },
+            { id: 3, name: "Visakhapatnam" },
+            { id: 4, name: "Warangal" },
+            { id: 5, name: "Tirupati" }
+        ];
+
+        $scope.sortKey = 'name';
+        $scope.reverse = false;
+    });
+</script>
+
+</body>
+</html>

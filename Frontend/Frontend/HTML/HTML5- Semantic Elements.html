@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 Semantic & Non-Semantic Lab</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; background: #f4f4f4; }
+        header, footer, nav, section, article, aside { 
+            border: 1px solid #ccc; padding: 15px; margin-bottom: 10px; background: white; 
+        }
+        nav ul { list-style: none; padding: 0; display: flex; gap: 20px; }
+        .box { border: 1px solid red; padding: 10px; margin: 5px; } /* Non-semantic styling */
+        .highlight { background-color: yellow; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        mark { background: orange; color: black; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <hgroup>
+            <h1>Mastering HTML Layouts</h1>
+            <p>From Divs to Semantic Elements</p>
+        </hgroup>
+        <nav>
+            <ul>
+                <li><a href="#section1">Non-Semantic</a></li>
+                <li><a href="#section2">Semantic Form</a></li>
+                <li><a href="#section3">HTML5 Media</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="section1" class="box">
+        <h2>1. Non-Semantic Elements</h2>
+        <div class="content">
+            This entire block is a <div>. It doesn't tell the browser what it is. 
+            Inside here is a <span class="highlight">SPAN element</span> used for inline styling.
+        </div>
+    </div>
+
+    <article id="section2">
+        <h2>2. Semantic Elements</h2>
+        <p>An &lt;article&gt; represents a self-contained composition.</p>
+        
+        <table>
+            <thead>
+                <tr><th>Tag</th><th>Type</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Table</td><td>Semantic</td></tr>
+                <tr><td>Div</td><td>Non-Semantic</td></tr>
+            </tbody>
+        </table>
+
+        <form action="#">
+            <fieldset>
+                <legend>Contact Form (Semantic)</legend>
+                <label>Name:</label> <input type="text">
+                <button type="submit">Submit</button>
+            </fieldset>
+        </form>
+    </article>
+
+    <main>
+        <section id="section3">
+            <h2>3. Advanced HTML5 Tags</h2>
+            
+            <p>We are using the <time datetime="2026-03-23">current date</time> for this lab.</p>
+            
+            <p>Important note: <mark>Semantic HTML improves SEO and Accessibility!</mark></p>
+
+            <figure>
+                <img src="https://via.placeholder.com/150" alt="Placeholder">
+                <figcaption>Fig.1 - A placeholder image using Figure and Figcaption.</figcaption>
+            </figure>
+        </section>
+
+        <aside>
+            <h3>Aside Content</h3>
+            <p>This is related content placed in a sidebar (aside).</p>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Web Development Lab. Built with HTML5 Semantic Tags.</p>
+    </footer>
+
+</body>
+</html>

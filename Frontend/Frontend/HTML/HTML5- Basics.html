@@ -1,0 +1,91 @@
+<!-- 1. Understanding the Structure of basics.html Creating a Web Page Using Basic HTML Tags Internal Page Navigation Using Anchor Links Using CSS Pseudo-Classes and Pseudo-Elements -->
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Basics HTML Page</title>
+
+    <style>
+        /* Pseudo-classes */
+        a:hover {
+            color: red;
+        }
+
+        li:first-child {
+            color: blue;
+        }
+
+        /* Pseudo-elements */
+        p::first-letter {
+            font-size: 30px;
+            color: green;
+        }
+
+        p::after {
+            content: " ✔";
+        }
+
+        .box {
+            border: 1px solid black;
+            padding: 10px;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 1. Structure Understanding -->
+<h1 id="top">Basics HTML Page</h1>
+
+<!-- 3. Navigation -->
+<a href="#section2">Go to Section 2</a>
+
+<hr>
+
+<!-- 2. HTML Tags -->
+<div class="box">
+
+    <h2>Heading Tag</h2>
+    <p>This is a paragraph.</p>
+
+    <p><b>Bold Text</b> and <i>Italic Text</i></p>
+
+    <a href="https://www.google.com" target="_blank">Visit Google</a>
+
+    <h3>Unordered List</h3>
+    <ul>
+        <li>Item One</li>
+        <li>Item Two</li>
+        <li>Item Three</li>
+    </ul>
+
+    <label>Name:</label>
+    <input type="text">
+
+    <blockquote>
+        This is a blockquote example.
+    </blockquote>
+
+    <hr>
+
+    <img src="https://picsum.photos/200" alt="Sample Image">
+
+    <div>
+        This is a division (div)
+        <span style="color:red;">This is a span</span>
+    </div>
+
+</div>
+
+<!-- 3. Target Section -->
+<div id="section2" class="box">
+    <h2>Section 2</h2>
+    <p>You have navigated to this section.</p>
+
+    <a href="#top">Go to Top</a>
+</div>
+
+</body>
+</html>
+

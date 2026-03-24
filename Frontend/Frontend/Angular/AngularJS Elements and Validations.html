@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>AngularJS Advanced: Forms, Animation & Routing</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-animate.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.js"></script>
+
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 20px; background: #f4f7f6; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .nav-menu { margin-bottom: 20px; background: #2c3e50; padding: 10px; border-radius: 5px; }
+        .nav-menu a { color: white; margin-right: 15px; text-decoration: none; font-weight: bold; }
+        
+        /* 3. Animations for ng-show/ng-hide */
+        .animate-box {
+            padding: 15px; background: #3498db; color: white; border-radius: 5px; margin-top: 10px;
+            transition: all linear 0.5s;
+        }
+        /* The specific classes used by ngAnimate */
+        .animate-box.ng-hide { opacity: 0; transform: scale(0.8); }
+
+        /* Form Styling */
+        input.ng-invalid.ng-touched { border: 2px solid #e74c3c; }
+        .error { color: #e74c3c; font-size: 0.8em; }
+        .form-section { margin-bottom: 15px; }
+    </style>
+</head>
+<body ng-controller="mainCtrl">
+
+<div class="container">
+    <div class="nav-menu">
+        <a href="#!/">Home (Form & Animation)</a>
+        <a href="#!/about">About Routing</a>
+    </div>
+
+    <div ng-view></div>
+</div>
+
+<script type="text/ng-template" id="home.html">
+    <h2>1 & 2. Form Elements & Validation</h2>
+    <form name="userForm" ng-submit="submitForm()" novalidate>
+        
+        <div class="form-section">
+            <label>Email (Required):</label><br>
+            <input type="email" name="uEmail" ng-model="user.email" required placeholder="Enter email">
+            <span class="error" ng-show="userForm.uEmail.$touched && userForm.uEmail.$invalid">
+                Valid email is required.
+            </span>
+        </div>
+
+        <div class="form-section">
+            <label>Username (Custom Validation: no 'admin'):</label><br>
+            <input type="text" name="uName" ng-model="user.name" admin-validator required>
+            <span class="error" ng-show="userForm.uName.$error.isAdmin">Username cannot be 'admin'!</span>
+        </div>
+
+        <div class="form-section">
+            <label>City:</label>
+            <select ng-model="user.city" required>
+                <option value="">--Select--</option>
+                <option value="Hyd">Hyderabad</option>
+                <option value="Mum">Mumbai</option>
+            </select>
+        </div>
+
+        <div class="form-section">
+            <label><input type="checkbox" ng-model="user.agree" required> I agree to terms</label>
+            <br>
+            <label>Gender:</label>
+            <input type="radio" ng-model="user.gender" value="male"> Male
+            <input type="radio" ng-model="user.gender" value="female"> Female
+        </div>
+
+        <button type="submit" ng-disabled="userForm.$invalid">Register</button>
+    </form>
+
+    <hr>
+
+    <h2>3. ng-show / ng-hide Animations</h2>
+    <button ng-click="visible = !visible">Toggle Animation</button>
+    <div ng-show="visible" class="animate-box">
+        Watch me fade and scale smoothly!
+    </div>
+</script>
+
+<script type="text/ng-template" id="about.html">
+    <h2>4. Routing Information</h2>
+    <p>This page was loaded using <code>$routeProvider</code>.</p>
+    <p>AngularJS routing allows us to navigate between different views without refreshing the entire browser page.</p>
+</script>
+
+<script>
+    var app = angular.module("myApp", ["ngRoute", "ngAnimate"]);
+
+    // 4. Routing Configuration
+    app.config(function($routeProvider) {
+        $routeProvider
+        .when("/", {
+            templateUrl: "home.html"
+        })
+        .when("/about", {
+            templateUrl: "about.html"
+        })
+        .otherwise({
+            redirectTo: "/"
+        });
+    });
+
+    // 2. Custom Validator Directive
+    app.directive('adminValidator', function() {
+        return {
+            require: 'ngModel',
+            link: function(scope, element, attrs, ctrl) {
+                ctrl.$validators.isAdmin = function(modelValue, viewValue) {
+                    if (ctrl.$isEmpty(modelValue)) return true;
+                    // Custom Logic: Fails if the text is 'admin'
+                    return viewValue.toLowerCase() !== 'admin';
+                };
+            }
+        };
+    });
+
+    app.controller("mainCtrl", function($scope) {
+        $scope.visible = true;
+        $scope.user = { gender: 'male' };
+        
+        $scope.submitForm = function() {
+            alert("Form is valid! Data submitted for: " + $scope.user.email);
+        };
+    });
+</script>
+
+</body>
+</html>
